@@ -23,7 +23,7 @@ class DataTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name) / "テスト space"
+        self.root = Path(tmp.name).resolve(strict=True) / "テスト space"
         self.root.mkdir()
         self.path = self.root / "index.db"
         self.con = store.connect(self.path)
