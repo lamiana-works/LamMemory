@@ -1,0 +1,56 @@
+name: Bug report / 不具合報告
+description: Report a reproducible bug using invented data. 架空のデータで再現できる不具合を報告します。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Use the files in `demo/` or invent a short example.
+        [Report security issues privately](https://github.com/lamiana-works/LamMemory/security/advisories/new).
+
+        **ここに書いた内容は公開されます。** `demo/` のサンプルか架空の例を使ってください。
+        [セキュリティ上の問題は非公開で報告してください。](https://github.com/lamiana-works/LamMemory/security/advisories/new)
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check / 公開前の確認
+      options:
+        - label: "I have excluded real logs, databases, screenshots, personal paths and secrets. 実ログ、DB、画面の画像、個人のパス、認証情報を含めていません。"
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: LamMemory version or commit / バージョンまたはコミット
+      placeholder: "v0.1.0-rc16"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, Python and SQLite / 動作環境
+      description: 'Run `python -c "import sys, sqlite3; print(sys.version.split()[0], sqlite3.sqlite_version)"` to check versions. OS名も記入してください。'
+      placeholder: "Windows 11, Python 3.12.10, SQLite 3.45.3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps with synthetic data / 架空のデータでの再現手順
+      description: Start with a fresh database. 新しいDBで試した手順を記入してください。
+      placeholder: |
+        1. python lam.py --db demo.sqlite3 sync --claude demo/claude --codex demo/codex
+        2. python lam.py --db demo.sqlite3 recall "商品一覧"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / 期待した結果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / 実際の結果
+      description: Describe the result in your own words. 出力をそのまま貼らず、現象を説明してください。
+    validations:
+      required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security report / 脆弱性の非公開報告
+    url: https://github.com/lamiana-works/LamMemory/security/advisories/new
+    about: Report a vulnerability privately using synthetic data. 脆弱性はこちらから架空のデータで報告してください。
