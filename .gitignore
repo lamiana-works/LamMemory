@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.db*
+*.sqlite*
+.env*
+.venv/
+store/
+*.log
+*.bak*
+*.jsonl
+!demo/claude/cache.jsonl
+!demo/codex/rollout-shop.jsonl

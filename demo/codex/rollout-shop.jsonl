@@ -1,0 +1,2 @@
+{"type":"session_meta","timestamp":"2026-01-02T08:00:00Z","payload":{"id":"shop","cwd":"/demo/shop"}}
+{"type":"response_item","timestamp":"2026-01-02T08:01:00Z","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"商品一覧のTTLを60秒に設定しました。Cache test passed."}]}}

@@ -1,0 +1,27 @@
+name: Compatibility
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Report Python and SQLite versions
+        run: python -c "import sys, sqlite3; print(sys.version, sqlite3.sqlite_version)"
+      - name: Run synthetic CLI tests
+        run: python -B -m unittest discover -s tests -v
